@@ -1,0 +1,291 @@
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); background: var(--color-background-primary); color: var(--color-text-primary); }
+  .top-bar { background: #1a1a1a; color: #ccc; font-size: 12px; display: flex; justify-content: space-between; align-items: center; padding: 8px 40px; }
+  .top-bar a { color: #ccc; text-decoration: none; margin-left: 16px; }
+  .top-bar a:hover { color: #fff; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+  .logo { text-align: center; flex: 1; }
+  .logo-title { font-size: 22px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--color-text-primary); }
+  .logo-sub { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--color-text-secondary); margin-top: 3px; }
+  .header-icons { display: flex; gap: 20px; align-items: center; color: var(--color-text-secondary); }
+  .header-icons i { font-size: 20px; cursor: pointer; }
+  .header-icons i:hover { color: var(--color-text-primary); }
+  .nav { display: flex; justify-content: center; gap: 36px; padding: 14px 40px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .nav-item { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; color: var(--color-text-secondary); position: relative; padding-bottom: 4px; }
+  .nav-item:hover { color: var(--color-text-primary); }
+  .nav-item.active { color: var(--color-text-primary); }
+  .nav-item.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--color-text-primary); }
+  .hero { background: #f5f0ea; padding: 80px 40px; text-align: center; position: relative; overflow: hidden; }
+  .hero-tag { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #8a7560; margin-bottom: 16px; }
+  .hero-title { font-size: 48px; font-weight: 400; letter-spacing: 2px; color: #1a1a1a; line-height: 1.15; margin-bottom: 12px; }
+  .hero-title em { font-style: italic; }
+  .hero-sub { font-size: 14px; color: #6b5e4e; letter-spacing: 1px; margin-bottom: 32px; }
+  .hero-btn { display: inline-block; padding: 14px 40px; background: #1a1a1a; color: #fff; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; border: none; }
+  .hero-btn:hover { background: #333; }
+  .shop-section { padding: 60px 40px; }
+  .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }
+  .section-title { font-size: 18px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+  .section-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-secondary); cursor: pointer; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .section-link:hover { color: var(--color-text-primary); }
+  .styles-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 60px; }
+  .style-card { text-align: center; cursor: pointer; }
+  .style-img { height: 120px; background: #e8e2d8; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 4px; }
+  .style-img i { font-size: 40px; color: #8a7560; }
+  .style-name { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--color-text-secondary); }
+  .style-card:hover .style-name { color: var(--color-text-primary); }
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .product-card { cursor: pointer; }
+  .product-img { background: #ede8df; height: 200px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; position: relative; overflow: hidden; }
+  .product-img i { font-size: 56px; color: #8a7560; }
+  .badge { position: absolute; top: 10px; left: 10px; background: #1a1a1a; color: #fff; font-size: 9px; letter-spacing: 2px; padding: 4px 8px; text-transform: uppercase; }
+  .badge.new { background: #8a7560; }
+  .product-name { font-size: 13px; color: var(--color-text-primary); margin-bottom: 4px; font-weight: 500; }
+  .product-type { font-size: 11px; color: var(--color-text-secondary); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .product-price { font-size: 13px; color: var(--color-text-primary); }
+  .product-card:hover .product-name { text-decoration: underline; }
+  .banner { background: #1a1a1a; color: #fff; display: grid; grid-template-columns: 1fr 1fr; min-height: 260px; }
+  .banner-text { padding: 60px 50px; display: flex; flex-direction: column; justify-content: center; }
+  .banner-tag { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #8a7560; margin-bottom: 16px; }
+  .banner-title { font-size: 28px; font-weight: 400; letter-spacing: 1px; line-height: 1.3; margin-bottom: 20px; }
+  .banner-title em { font-style: italic; color: #c9b99a; }
+  .banner-btn { display: inline-block; padding: 12px 32px; border: 1px solid #fff; color: #fff; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; width: fit-content; }
+  .banner-btn:hover { background: #fff; color: #1a1a1a; }
+  .banner-visual { background: #2e2a25; display: flex; align-items: center; justify-content: center; }
+  .banner-visual i { font-size: 80px; color: #5a4e3e; }
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .feature { padding: 32px 24px; text-align: center; border-right: 0.5px solid var(--color-border-tertiary); }
+  .feature:last-child { border-right: none; }
+  .feature i { font-size: 28px; color: #8a7560; margin-bottom: 12px; }
+  .feature-title { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; margin-bottom: 6px; }
+  .feature-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .footer { background: #1a1a1a; color: #aaa; padding: 50px 40px 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand { color: #fff; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+  .footer-desc { font-size: 12px; line-height: 1.8; color: #888; }
+  .footer-heading { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #fff; margin-bottom: 16px; font-weight: 500; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a { color: #888; font-size: 12px; text-decoration: none; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { border-top: 0.5px solid #333; padding-top: 20px; display: flex; justify-content: space-between; font-size: 11px; color: #555; }
+  .social-icons { display: flex; gap: 14px; margin-top: 16px; }
+  .social-icons i { font-size: 18px; color: #666; cursor: pointer; }
+  .social-icons i:hover { color: #fff; }
+  .newsletter { margin-top: 16px; display: flex; gap: 0; }
+  .newsletter input { flex: 1; padding: 10px 14px; background: #2a2a2a; border: 0.5px solid #444; color: #fff; font-size: 12px; outline: none; }
+  .newsletter button { padding: 10px 16px; background: #8a7560; border: none; color: #fff; font-size: 11px; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; }
+  .whatsapp-btn { position: fixed; bottom: 24px; right: 24px; background: #25d366; color: #fff; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); z-index: 99; }
+</style>
+
+<div class="top-bar">
+  <span>Handcrafted Luxury Leather Shoes — Pakistan</span>
+  <div>
+    <a href="#">Store Locator</a>
+    <a href="#">Contact Us</a>
+    <a href="#">Boutiques</a>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-icons">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <i class="ti ti-map-pin" aria-hidden="true"></i>
+  </div>
+  <div class="logo">
+    <div class="logo-title">Muhammad Abubakar</div>
+    <div class="logo-sub">Shoes Store · Est. 2024</div>
+  </div>
+  <div class="header-icons">
+    <i class="ti ti-heart" aria-hidden="true"></i>
+    <i class="ti ti-user" aria-hidden="true"></i>
+    <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+  </div>
+</div>
+
+<nav class="nav">
+  <span class="nav-item active">Men's</span>
+  <span class="nav-item">Women's</span>
+  <span class="nav-item">Children</span>
+  <span class="nav-item">Accessories</span>
+  <span class="nav-item">Ready to Wear</span>
+  <span class="nav-item">Bespoke</span>
+  <span class="nav-item">Deal of the Day</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">New Collection 2024</div>
+  <div class="hero-title">Vacation Mode<br><em>Handcrafted for You</em></div>
+  <div class="hero-sub">Light, easy pieces — wherever summer takes you</div>
+  <button class="hero-btn">Shop Now</button>
+</div>
+
+<div class="shop-section">
+  <div class="section-header">
+    <div class="section-title">Shop by Style</div>
+  </div>
+  <div class="styles-grid">
+    <div class="style-card">
+      <div class="style-img"><i class="ti ti-shoe" aria-hidden="true"></i></div>
+      <div class="style-name">Oxfords</div>
+    </div>
+    <div class="style-card">
+      <div class="style-img"><i class="ti ti-shoe" aria-hidden="true"></i></div>
+      <div class="style-name">Loafers</div>
+    </div>
+    <div class="style-card">
+      <div class="style-img"><i class="ti ti-shoe" aria-hidden="true"></i></div>
+      <div class="style-name">Sandals</div>
+    </div>
+    <div class="style-card">
+      <div class="style-img"><i class="ti ti-shoe" aria-hidden="true"></i></div>
+      <div class="style-name">Boots</div>
+    </div>
+    <div class="style-card">
+      <div class="style-img"><i class="ti ti-shoe" aria-hidden="true"></i></div>
+      <div class="style-name">Slippers</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">New Arrivals</div>
+    <span class="section-link">Shop now →</span>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <span class="badge new">New</span>
+        <i class="ti ti-shoe" aria-hidden="true"></i>
+      </div>
+      <div class="product-type">Derby</div>
+      <div class="product-name">Kareem — Dark Brown Calf Leather Derby</div>
+      <div class="product-price">PKR 18,500</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <span class="badge">Sale</span>
+        <i class="ti ti-shoe" aria-hidden="true"></i>
+      </div>
+      <div class="product-type">Oxford</div>
+      <div class="product-name">Zafar — Black Box Leather Oxford</div>
+      <div class="product-price">PKR 22,000</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <span class="badge new">New</span>
+        <i class="ti ti-shoe" aria-hidden="true"></i>
+      </div>
+      <div class="product-type">Monkstrap</div>
+      <div class="product-name">Bilal — Oxblood Calf Leather Monkstrap</div>
+      <div class="product-price">PKR 24,500</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <i class="ti ti-shoe" aria-hidden="true"></i>
+      </div>
+      <div class="product-type">Chelsea Boot</div>
+      <div class="product-name">Tariq — Dark Brown Suede Chelsea Boot</div>
+      <div class="product-price">PKR 28,000</div>
+    </div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="banner-text">
+    <div class="banner-tag">Bespoke / Made to Order</div>
+    <div class="banner-title">Behind the Craft:<br><em>Handmade in Pakistan</em></div>
+    <p style="font-size:13px; color:#888; line-height:1.7; margin-bottom:24px;">Every pair tells a story — from hand-selecting the finest calf leather to the last stitch placed by our master craftsmen in Lahore.</p>
+    <button class="banner-btn">Explore Bespoke</button>
+  </div>
+  <div class="banner-visual">
+    <i class="ti ti-scissors" aria-hidden="true"></i>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature">
+    <i class="ti ti-certificate" aria-hidden="true"></i>
+    <div class="feature-title">Premium Leather</div>
+    <div class="feature-desc">Finest calf & box leather sourced locally</div>
+  </div>
+  <div class="feature">
+    <i class="ti ti-hand-stop" aria-hidden="true"></i>
+    <div class="feature-title">Handcrafted</div>
+    <div class="feature-desc">Every pair made by master artisans</div>
+  </div>
+  <div class="feature">
+    <i class="ti ti-truck-delivery" aria-hidden="true"></i>
+    <div class="feature-title">Fast Delivery</div>
+    <div class="feature-desc">Nationwide shipping across Pakistan</div>
+  </div>
+  <div class="feature">
+    <i class="ti ti-refresh" aria-hidden="true"></i>
+    <div class="feature-title">Easy Returns</div>
+    <div class="feature-desc">Hassle-free 30-day return policy</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Muhammad Abubakar</div>
+      <div class="footer-desc">Premium handcrafted leather shoes, made in Pakistan. Timeless designs for the modern gentleman.</div>
+      <div class="social-icons">
+        <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+        <i class="ti ti-brand-facebook" aria-hidden="true"></i>
+        <i class="ti ti-brand-tiktok" aria-hidden="true"></i>
+        <i class="ti ti-brand-youtube" aria-hidden="true"></i>
+      </div>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Men's</div>
+      <ul class="footer-links">
+        <li><a href="#">Oxfords</a></li>
+        <li><a href="#">Loafers</a></li>
+        <li><a href="#">Derby</a></li>
+        <li><a href="#">Monkstraps</a></li>
+        <li><a href="#">Boots</a></li>
+        <li><a href="#">Sandals</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#">Women's</a></li>
+        <li><a href="#">Children</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Ready to Wear</a></li>
+        <li><a href="#">Bespoke</a></li>
+        <li><a href="#">Custom Artwork</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">About</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Store Locator</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+      </ul>
+      <div style="margin-top:20px; font-size:12px; color:#666; line-height:1.8;">
+        <div>📞 +92-310-0000000</div>
+        <div>✉ hello@abubakarshoes.pk</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Muhammad Abubakar Shoes Store. All rights reserved.</span>
+    <span>Designed & made in Pakistan 🇵🇰</span>
+  </div>
+</div>
+
+<div class="whatsapp-btn" title="Chat on WhatsApp">
+  <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+</div>
